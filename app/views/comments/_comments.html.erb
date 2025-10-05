@@ -1,0 +1,5 @@
+<div class="max-w-3xl mx-auto space-y-3">
+  <% post.comments.order(created_at: :desc).each do |comment| %>
+    <%= render comment %>
+  <% end %>
+</div>

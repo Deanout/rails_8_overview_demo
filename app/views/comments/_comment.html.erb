@@ -1,0 +1,21 @@
+<%= turbo_frame_tag dom_id(comment) do %>
+  <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+    <div class="flex items-start justify-between">
+      <div>
+        <p class="text-sm text-gray-500">
+          <span class="font-medium text-gray-700"><%= comment.user.username %></span>
+          • <%= time_ago_in_words(comment.created_at) %> ago
+        </p>
+        <div class="mt-2 text-gray-800 whitespace-pre-line"><%= comment.body %></div>
+      </div>
+
+      <%# Per-viewer controls loaded via separate frame so broadcast stays user-agnostic %>
+      <%= turbo_frame_tag dom_id(comment, :controls),
+            src: controls_comment_path(comment),
+            loading: :lazy,
+            target: "_top" do %>
+        <%# Empty on first paint; server will fill if authorized %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

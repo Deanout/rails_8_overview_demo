@@ -1,0 +1,12 @@
+<%# Called by CommentsController#controls; runs with current_user context %>
+<%= turbo_frame_tag dom_id(@comment, :controls) do %>
+  <% if @allowed %>
+    <div class="ml-3 shrink-0">
+      <%= button_to "Delete",
+            post_comment_path(@comment.post, @comment),
+            method: :delete,
+            form: { data: { turbo_confirm: "Delete this comment?" } },
+            class: "text-sm text-red-600 hover:text-red-700 px-2 py-1 rounded border border-red-200 hover:bg-red-50" %>
+    </div>
+  <% end %>
+<% end %>

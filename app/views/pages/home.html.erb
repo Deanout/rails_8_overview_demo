@@ -1,0 +1,31 @@
+<div class="mb-5">
+
+<% if user_signed_in? %>
+  <p class="mb-4">
+    Logged in as
+    <%= link_to current_user.username, user_path(current_user.username), class: "text-blue-500 underline" %>
+
+<% if current_user.avatar.attached? %>
+  <%= image_tag current_user.avatar.variant(resize_to_limit: [ 50, 50 ]), class: "inline-block rounded-full" %>
+<% end %>
+    |
+    <%= link_to "Edit profile", edit_user_registration_path, class: "text-blue-500 underline" %>
+    |
+    <%= link_to "Log out", destroy_user_session_path, method: :delete, class: "text-blue-500 underline" %>
+  </p>
+<% else %>
+  <p class="mb-4">
+    <%= link_to "Sign up", new_user_registration_path, class: "text-blue-500 underline" %>
+    |
+    <%= link_to "Log in", new_user_session_path, class: "text-blue-500 underline" %>
+  </p>
+<% end %>
+</div>
+<div class="mt-5">
+  <h1 class="font-bold text-4xl">Pages#home</h1>
+  <p>Find me in app/views/pages/home.html.erb</p>
+  <p>Check out my 
+  <%= link_to "blog", posts_path, class: "text-blue-500 underline" %>
+  </p>
+</div>
+
